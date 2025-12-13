@@ -50,9 +50,10 @@ npm run dev
 ```
 
 ## Screenshots
-![Setup](/screenshots/setup.png)
-![Game](/screenshots/game.png)
-![Results](/screenshots/results.png)
+![Setup](/public/screenshots/setup.png)
+![Game](/public/screenshots/game.png)
+![Results](/public/screenshots/results.png)
+
 
 ## Author
 Built by **Bruna Medeiros de Oliveira**  
