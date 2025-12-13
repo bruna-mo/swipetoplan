@@ -22,36 +22,42 @@ export default function Invite() {
   const copyLink = async () => {
     const link = `${window.location.origin}/game?session=${code}`;
     await navigator.clipboard.writeText(link);
-    alert("Link copiado!");
+    alert("Link copied!");
   };
 
   if (!setup) return null;
 
   return (
-    <main style={{ padding: "2rem", fontFamily: "sans-serif", maxWidth: 600 }}>
-      <h2>Invite your group</h2>
+    <div className="container">
+      <div className="card">
+        <h2>Invite your group</h2>
 
-      <p><strong>City:</strong> {setup.city}</p>
-      <p><strong>Attractions:</strong> {setup.cardCount}</p>
-      <p><strong>Vibes:</strong> {setup.vibes.join(", ")}</p>
+        <p><strong>City:</strong> {setup.city}</p>
+        <p><strong>Attractions:</strong> {setup.cardCount}</p>
+        <p><strong>Vibes:</strong> {setup.vibes.join(", ")}</p>
 
-      <div style={{ marginTop: "1.5rem" }}>
+        <div className="spacer" />
+
         <p><strong>Session code</strong></p>
-        <code style={{ padding: "0.5rem", background: "#f2f2f2" }}>{code}</code>
-      </div>
+        <code style={{ padding: "8px 12px", borderRadius: 10, display: "inline-block" }}>
+          {code}
+        </code>
 
-      <div style={{ marginTop: "1rem", display: "flex", gap: "0.5rem" }}>
-        <button onClick={copyLink} style={{ padding: "0.6rem", cursor: "pointer" }}>
-          Copy invite link
-        </button>
+        <div className="spacer" />
 
-        <button
-          onClick={() => navigate("/game")}
-          style={{ padding: "0.6rem", cursor: "pointer" }}
-        >
-          Start game
-        </button>
+        <div className="row">
+          <button onClick={copyLink}>
+            Copy invite link
+          </button>
+
+          <button
+            className="btnPrimary"
+            onClick={() => navigate("/game")}
+          >
+            Start game
+          </button>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }
